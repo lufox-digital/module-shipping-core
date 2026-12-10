@@ -9,7 +9,7 @@ declare(strict_types=1);
 namespace Netresearch\ShippingCore\Model\ShippingSettings;
 
 use Magento\Sales\Model\Order;
-use Magento\Sales\Model\Order\ShipmentFactory;
+use Magento\Sales\Model\Order\ShipmentDocumentFactory;
 use Netresearch\ShippingCore\Api\Data\ShippingSettings\CarrierDataInterface;
 use Netresearch\ShippingCore\Api\ShippingSettings\OrderDataProviderInterface;
 
@@ -21,14 +21,16 @@ class OrderDataProvider implements OrderDataProviderInterface
     private $packageDataProvider;
 
     /**
-     * @var ShipmentFactory
+     * @var ShipmentDocumentFactory
      */
-    private $shipmentFactory;
+    private $shipmentDocumentFactory;
 
-    public function __construct(PackagingDataProvider $packageDataProvider, ShipmentFactory $shipmentFactory)
-    {
+    public function __construct(
+        PackagingDataProvider $packageDataProvider,
+        ShipmentDocumentFactory $shipmentDocumentFactory
+    ) {
         $this->packageDataProvider = $packageDataProvider;
-        $this->shipmentFactory = $shipmentFactory;
+        $this->shipmentDocumentFactory = $shipmentDocumentFactory;
     }
 
     /**
@@ -38,10 +40,10 @@ class OrderDataProvider implements OrderDataProviderInterface
     #[\Override]
     public function getShippingOptions(Order $order): ?CarrierDataInterface
     {
-        /** need to create a tmp shipment for packagingDataProvider */
+        // temporary shipment with the items still to ship, built like the shipment created on submit (ShipOrder)
         try {
             /** @var Order\Shipment $shipment */
-            $shipment = $this->shipmentFactory->create($order);
+            $shipment = $this->shipmentDocumentFactory->create($order);
             $packagingData = $this->packageDataProvider->getData($shipment);
         } catch (\RuntimeException) {
             return null;

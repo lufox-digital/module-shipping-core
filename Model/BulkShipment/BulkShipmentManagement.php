@@ -108,7 +108,7 @@ class BulkShipmentManagement
                 try {
                     $shipmentId = $this->shipOrder->execute($order->getEntityId());
                     $shipmentIds[] = $shipmentId;
-                } catch (\Exception $exception) {
+                } catch (\Throwable $exception) {
                     $this->logger->error($exception->getMessage(), ['exception' => $exception]);
                 }
             }

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- Bulk shipment creation aborted the whole batch with HTTP 500 when creating one order's shipment threw a PHP `Error` such as a `TypeError`. The error is now logged, the order is reported as failed and the remaining orders are processed; a database save the error interrupted is rolled back first. Reported via [#17](https://github.com/lufox-digital/module-shipping-core/issues/17), fix contributed by [@nige-one](https://github.com/nige-one) in [#18](https://github.com/lufox-digital/module-shipping-core/pull/18).
 - Interactive bulk shipping evaluated orders without their items, so value-dependent shipping rules saw an order value of 0. The temporary shipment now holds the order's items still to ship; partially shipped orders count only their remaining quantities.
 
 ### Changed

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Netresearch\ShippingCore\Model\BulkShipment;
 
+use Magento\Framework\App\ResourceConnection;
 use Magento\Sales\Api\Data\ShipmentInterface;
 use Magento\Sales\Api\ShipmentRepositoryInterface;
 use Magento\Sales\Api\ShipOrderInterface;
@@ -64,6 +65,11 @@ class BulkShipmentManagement
      */
     private $shipmentNotification;
 
+    /**
+     * @var ResourceConnection
+     */
+    private $resourceConnection;
+
     public function __construct(
         OrderLoaderInterface $orderLoader,
         BulkShipmentConfiguration $serviceConfig,
@@ -73,7 +79,8 @@ class BulkShipmentManagement
         LoggerInterface $logger,
         RequestFactory $requestFactory,
         ShipmentRepositoryInterface $shipmentRepository,
-        ShipmentNotification $shipmentNotification
+        ShipmentNotification $shipmentNotification,
+        ResourceConnection $resourceConnection
     ) {
         $this->orderLoader = $orderLoader;
         $this->serviceConfig = $serviceConfig;
@@ -84,6 +91,7 @@ class BulkShipmentManagement
         $this->requestFactory = $requestFactory;
         $this->shipmentRepository = $shipmentRepository;
         $this->shipmentNotification = $shipmentNotification;
+        $this->resourceConnection = $resourceConnection;
     }
 
     /**
@@ -96,6 +104,7 @@ class BulkShipmentManagement
     {
         $result = [];
         $orders = $this->orderLoader->load($orderIds);
+        $connection = $this->resourceConnection->getConnection('sales');
 
         foreach ($orders as $order) {
             // query all the order's existing shipments that have no label yet
@@ -105,10 +114,24 @@ class BulkShipmentManagement
 
             // if there are still pending shipments for the order, create them
             if ($order->canShip()) {
+                $transactionLevel = $connection->getTransactionLevel();
                 try {
                     $shipmentId = $this->shipOrder->execute($order->getEntityId());
                     $shipmentIds[] = $shipmentId;
-                } catch (\Exception $exception) {
+                } catch (\Throwable $exception) {
+                    if ($connection->getTransactionLevel() > $transactionLevel) {
+                        // Magento's save rolls back on \Exception only: an \Error thrown inside a save leaves
+                        // its transaction open, and every later order would be written into it uncommitted.
+                        if ($transactionLevel > 0) {
+                            // an outer transaction cannot be rolled back in part
+                            throw $exception;
+                        }
+
+                        while ($connection->getTransactionLevel() > 0) {
+                            $connection->rollBack();
+                        }
+                    }
+
                     $this->logger->error($exception->getMessage(), ['exception' => $exception]);
                 }
             }

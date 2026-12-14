@@ -1,7 +1,7 @@
-Netresearch Shipping Core Extension
+Lufox Shipping Core Extension
 ===================================
 
-The Netresearch shipping core package is the central component to offer generic functionality as required by all carriers. 
+The Lufox shipping core package is the central component to offer generic functionality as required by all carriers. 
 
 It is not intended to be used standalone.
 
@@ -38,4 +38,4 @@ License
 Copyright
 ---------
 
-(c) 2023 Netresearch DTT GmbH
+Copyright (c) 2023-2026 [Lufox Digital GmbH](https://www.lufox.de/)

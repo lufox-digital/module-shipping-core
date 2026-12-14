@@ -15,12 +15,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 
 - `OrderDataProviderInterface` builds the packaging data from the order's items still to ship. Consumers such as the REST order export now also receive the package weight, customs value and electronic export notification.
+- Lufox Digital GmbH is named as author and support contact.
 
 ## 5.0.1
 
 ### Fixed
 
-- Label creation failing for PDF 2.0 documents returned by the Parcel DE Shipping API, reported via [#85](https://github.com/netresearch/dhl-shipping-m2/issues/85).
+- Label creation failing for PDF 2.0 documents returned by the Parcel DE Shipping API, reported via [#85](https://github.com/lufox-digital/dhl-shipping-m2/issues/85).
 
 ## 5.0.0
 
@@ -64,7 +65,7 @@ Magento 2.4.9 compatibility release
 
 ### Fixed
 
-- StreetSplitter removing parts of the address during parsing, reported via [#77](https://github.com/netresearch/dhl-shipping-m2/issues/77).
+- StreetSplitter removing parts of the address during parsing, reported via [#77](https://github.com/lufox-digital/dhl-shipping-m2/issues/77).
 
 ## 4.0.0
 
@@ -126,19 +127,19 @@ Magento 2.4.7 compatibility release
 
 ### Fixed
 
-- Prevent broken styling in module configuration, reported via [#50](https://github.com/netresearch/dhl-shipping-m2/issues/50).
+- Prevent broken styling in module configuration, reported via [#50](https://github.com/lufox-digital/dhl-shipping-m2/issues/50).
 
 ## 2.8.2
 
 ### Fixed
 
-- Display tracking number in shipment confirmation emails during mass action, reported via issue [#6](https://github.com/netresearch/module-shipping-core/issues/6).
+- Display tracking number in shipment confirmation emails during mass action, reported via issue [#6](https://github.com/lufox-digital/module-shipping-core/issues/6).
 
 ## 2.8.1
 
 ### Fixed
 
-- Add table alias to `item_id` column for GraphQL support, reported via issue [#49](https://github.com/netresearch/dhl-shipping-m2/issues/49).
+- Add table alias to `item_id` column for GraphQL support, reported via issue [#49](https://github.com/lufox-digital/dhl-shipping-m2/issues/49).
 
 ## 2.8.0
 
@@ -147,7 +148,7 @@ Magento 2.4.4 compatibility release
 ### Added
 
 - Support for Magento 2.4.4
-- Send shipping label to configured email address, suggested via issue [#45](https://github.com/netresearch/dhl-shipping-m2/issues/45).
+- Send shipping label to configured email address, suggested via issue [#45](https://github.com/lufox-digital/dhl-shipping-m2/issues/45).
 
 ### Removed
 
@@ -240,7 +241,7 @@ Magento 2.4.4 compatibility release
 ### Fixed
 
 - Prevent broken order detail page for countries with optional postal code, reported by
-  [HenKun](https://github.com/HenKun) via issue [#8](https://github.com/netresearch/dhl-module-shipping-core/issues/8).
+  [HenKun](https://github.com/HenKun) via issue [#8](https://github.com/lufox-digital/dhl-module-shipping-core/issues/8).
 - Prevent database error when adding an item to cart via the _Recently Ordered_ widget.
 - Consider label status when collecting orders for auto-processing.
 

@@ -64,7 +64,7 @@ class JoinOrderItemAttributesTest extends TestCase
             $argv = $_SERVER['argv'] ?? [];
             if (in_array('--verbose', $argv, true)) {
                 $message = sprintf("Error during rollback: %s%s", $exception->getMessage(), PHP_EOL);
-                register_shutdown_function('fwrite', STDERR, $message);
+                register_shutdown_function(fwrite(...), STDERR, $message);
             }
         }
     }
@@ -82,9 +82,7 @@ class JoinOrderItemAttributesTest extends TestCase
     public function loadOrderItems()
     {
         $itemIds = array_map(
-            function (Item $orderItem) {
-                return (int) $orderItem->getId();
-            },
+            fn(Item $orderItem) => (int) $orderItem->getId(),
             self::$order->getAllVisibleItems()
         );
 

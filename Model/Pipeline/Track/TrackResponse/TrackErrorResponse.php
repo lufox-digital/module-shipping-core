@@ -20,8 +20,6 @@ class TrackErrorResponse extends TrackResponse implements TrackErrorResponseInte
     public function getErrors(): array
     {
         $errors = $this->getData(self::ERRORS) ?? [];
-        return array_map(static function ($error): string {
-            return $error instanceof Phrase ? $error->render() : (string) $error;
-        }, $errors);
+        return array_map(static fn($error): string => $error instanceof Phrase ? $error->render() : (string) $error, $errors);
     }
 }

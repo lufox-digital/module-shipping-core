@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
-use Rector\Php81\Rector\ClassMethod\NewInInitializerRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\Php82\Rector\Class_\ReadOnlyClassRector;
 use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
-use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Set\ValueObject\SetList;
+use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\ValueObject\PhpVersion;
 
 return RectorConfig::configure()
@@ -26,15 +24,8 @@ return RectorConfig::configure()
         __DIR__ . '/view',
         __DIR__ . '/ViewModel',
     ])
-    ->withPhpVersion(PhpVersion::PHP_84)
-    ->withSets([
-        SetList::PHP_80,
-        SetList::PHP_81,
-        SetList::PHP_82,
-        SetList::PHP_83,
-        SetList::PHP_84,
-        PHPUnitSetList::PHPUNIT_100
-    ])
+    ->withPhpVersion(PhpVersion::PHP_83)
+    ->withPhpSets(php83: true)
     ->withPHPStanConfigs(phpstanConfigs: [__DIR__ . '/phpstan.neon'])
     ->withSkip([
         // Skip specific rules if needed
@@ -42,5 +33,8 @@ return RectorConfig::configure()
         ReadOnlyClassRector::class,
         AddTypeToConstRector::class,
         ClassPropertyAssignToConstructorPromotionRector::class,
-        NewInInitializerRector::class
+        // The test resolves class names given as strings, with and without leading backslash.
+        StringClassNameToClassConstantRector::class => [
+            __DIR__ . '/Test/Unit/Model/Util/ConstantResolverTest.php',
+        ],
     ]);

@@ -155,9 +155,7 @@ class UpdateLabelStatus implements ShipmentResponseProcessorInterface
         }
 
         $shipmentIds = array_map(
-            static function (LabelResponseInterface $labelResponse) {
-                return $labelResponse->getSalesShipment()->getEntityId();
-            },
+            static fn(LabelResponseInterface $labelResponse) => $labelResponse->getSalesShipment()->getEntityId(),
             $labelResponses
         );
 

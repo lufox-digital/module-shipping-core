@@ -364,9 +364,7 @@ class RequestExtractor implements RequestExtractorInterface
         $packageId = $this->shipmentRequest->getData('package_id');
         $items = array_filter(
             $this->getAllItems(),
-            static function (PackageItemInterface $item) use ($packageId) {
-                return ($packageId === $item->getPackageId());
-            }
+            static fn(PackageItemInterface $item) => $packageId === $item->getPackageId()
         );
 
         return $items;

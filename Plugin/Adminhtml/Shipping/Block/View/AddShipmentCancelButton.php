@@ -43,9 +43,7 @@ class AddShipmentCancelButton
         }
 
         $tracks = $viewBlock->getShipment()->getAllTracks();
-        $carrierTracks = array_filter($tracks, static function (ShipmentTrackInterface $track) use ($carrierCode) {
-            return ($track->getCarrierCode() === $carrierCode);
-        });
+        $carrierTracks = array_filter($tracks, static fn(ShipmentTrackInterface $track) => $track->getCarrierCode() === $carrierCode);
 
         if (empty($carrierTracks)) {
             // no carrier tracks in shipment, nothing to cancel

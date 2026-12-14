@@ -60,14 +60,12 @@ class RouteProcessor implements ItemShippingOptionsProcessorInterface
         foreach ($itemOptions as $itemOption) {
             $shippingOptions = array_filter(
                 $itemOption->getShippingOptions(),
-                function (ShippingOptionInterface $shippingOption) use ($shippingOrigin, $countryCode, $storeId) {
-                    return $this->routeMatcher->match(
-                        $shippingOption->getRoutes(),
-                        $shippingOrigin,
-                        $countryCode,
-                        $storeId
-                    );
-                }
+                fn(ShippingOptionInterface $shippingOption) => $this->routeMatcher->match(
+                    $shippingOption->getRoutes(),
+                    $shippingOrigin,
+                    $countryCode,
+                    $storeId
+                )
             );
             $itemOption->setShippingOptions($shippingOptions);
         }

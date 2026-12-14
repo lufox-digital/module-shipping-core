@@ -27,7 +27,7 @@ class ConstantResolver
         $references = explode('.', $constantReference);
         $resolvedReferences = array_map(static function (string $reference) {
             if (preg_match(self::PHP_CONSTANT_PATTERN, $reference) === 1) {
-                list($className, $constName) = explode('::', $reference);
+                [$className, $constName] = explode('::', $reference);
                 try {
                     $reflection = new \ReflectionClass($className);
                 } catch (\ReflectionException) {

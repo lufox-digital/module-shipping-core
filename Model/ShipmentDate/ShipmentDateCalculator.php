@@ -39,9 +39,7 @@ class ShipmentDateCalculator implements ShipmentDateCalculatorInterface
     #[\Override]
     public function getDate(array $dropOffTimes, $store = null): \DateTimeInterface
     {
-        usort($dropOffTimes, static function (\DateTimeInterface $a, \DateTimeInterface $b) {
-            return $a->getTimestamp() <=> $b->getTimestamp();
-        });
+        usort($dropOffTimes, static fn(\DateTimeInterface $a, \DateTimeInterface $b) => $a->getTimestamp() <=> $b->getTimestamp());
 
         $currentTime = $this->timezone->scopeDate($store, null, true);
 

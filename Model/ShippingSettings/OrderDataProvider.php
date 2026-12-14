@@ -53,9 +53,7 @@ class OrderDataProvider implements OrderDataProviderInterface
 
         $carrierData = array_filter(
             $carrierData,
-            static function (CarrierDataInterface $carrierData) use ($carrierCode) {
-                return $carrierData->getCode() === $carrierCode;
-            }
+            static fn(CarrierDataInterface $carrierData) => $carrierData->getCode() === $carrierCode
         );
 
         return array_pop($carrierData);

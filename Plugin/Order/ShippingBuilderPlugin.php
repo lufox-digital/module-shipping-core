@@ -97,9 +97,7 @@ class ShippingBuilderPlugin
         }
 
         $extensionAttributes = $shipping->getExtensionAttributes();
-        if ($extensionAttributes === null) {
-            $extensionAttributes = $this->shippingExtensionFactory->create();
-        }
+        $extensionAttributes ??= $this->shippingExtensionFactory->create();
 
         // create a temporary shipment for the order to be able to
         $order = $orderAddress->getOrder();

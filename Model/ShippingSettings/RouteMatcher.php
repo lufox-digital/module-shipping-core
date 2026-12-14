@@ -187,9 +187,7 @@ class RouteMatcher
     {
         $withOrigin = array_filter(
             $rules,
-            function ($rule) {
-                return !empty($rule[self::ORIGIN]);
-            }
+            fn($rule) => !empty($rule[self::ORIGIN])
         );
         // if only one rule with origin use it
         if (count($withOrigin) === 1) {
@@ -199,9 +197,7 @@ class RouteMatcher
         /** sort multiple rules with origin and return the one with fewest (the most specific rule) */
         usort(
             $withOrigin,
-            function ($ruleA, $ruleB) {
-                return count($ruleA[self::ORIGIN]) <=> count($ruleB[self::ORIGIN]);
-            }
+            fn($ruleA, $ruleB) => count($ruleA[self::ORIGIN]) <=> count($ruleB[self::ORIGIN])
         );
 
         return $withOrigin[0];

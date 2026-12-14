@@ -63,7 +63,7 @@ class PackagingDataProviderTest extends TestCase
             $argv = $_SERVER['argv'] ?? [];
             if (in_array('--verbose', $argv, true)) {
                 $message = sprintf("Error during rollback: %s%s", $exception->getMessage(), PHP_EOL);
-                register_shutdown_function('fwrite', STDERR, $message);
+                register_shutdown_function(fwrite(...), STDERR, $message);
             }
         }
     }

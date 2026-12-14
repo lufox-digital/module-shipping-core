@@ -59,9 +59,7 @@ class BulkShipmentConfiguration
     public function getCarrierCodes(): array
     {
         $carrierCodes = array_map(
-            static function (BulkShipmentConfigurationInterface $config) {
-                return $config->getCarrierCode();
-            },
+            static fn(BulkShipmentConfigurationInterface $config) => $config->getCarrierCode(),
             $this->configurations
         );
 

@@ -88,9 +88,7 @@ class CancelRequestBuilder
         $this->filterBuilder->setValue($carrierCode);
         $carrierCodeFilter = $this->filterBuilder->create();
 
-        $getId = static function (ShipmentInterface $shipment) {
-            return $shipment->getEntityId();
-        };
+        $getId = (static fn(ShipmentInterface $shipment) => $shipment->getEntityId());
         $this->filterBuilder->setField(ShipmentTrackInterface::PARENT_ID);
         $this->filterBuilder->setConditionType('in');
         $this->filterBuilder->setValue(array_map($getId, $this->shipments));

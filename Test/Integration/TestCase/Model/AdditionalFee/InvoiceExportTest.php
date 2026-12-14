@@ -82,9 +82,7 @@ class InvoiceExportTest extends TestCase
     {
         try {
             $orderFixtures = array_map(
-                static function (OrderInterface $order) {
-                    return new OrderFixture($order);
-                },
+                static fn(OrderInterface $order) => new OrderFixture($order),
                 self::$orders
             );
 
@@ -93,7 +91,7 @@ class InvoiceExportTest extends TestCase
             $argv = $_SERVER['argv'] ?? [];
             if (in_array('--verbose', $argv, true)) {
                 $message = sprintf("Error during rollback: %s%s", $exception->getMessage(), PHP_EOL);
-                register_shutdown_function('fwrite', STDERR, $message);
+                register_shutdown_function(fwrite(...), STDERR, $message);
             }
         }
     }

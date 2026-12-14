@@ -36,7 +36,7 @@ class CutOffTimeConverter implements CutOffTimeConverterInterface
                 $cutOffTime = [$cutOffTimes[$weekDay], '00'];
             }
 
-            list($hours, $minutes) = array_map('intval', $cutOffTime);
+            [$hours, $minutes] = array_map(intval(...), $cutOffTime);
             $cutOffDate = $cutOffDate->setTime($hours, $minutes);
             if ($cutOffDate < new \DateTime('now')) {
                 $cutOffDate = $cutOffDate->modify("+1 week");

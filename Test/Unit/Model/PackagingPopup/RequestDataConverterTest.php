@@ -37,15 +37,13 @@ class RequestDataConverterTest extends TestCase
         /** @var RequestDataFactory|MockObject $requestDataFactory */
         $requestDataFactory = $this->createMock(RequestDataFactory::class);
         $requestDataFactory->method('create')->willReturnCallback(
-            function (array $args) {
-                return new RequestData(
-                    $args['packages'],
-                    $args['shipmentItems'],
-                    $args['shipmentComment'],
-                    $args['commentNotificationEnabled'],
-                    $args['shipmentNotificationEnabled']
-                );
-            }
+            fn(array $args) => new RequestData(
+                $args['packages'],
+                $args['shipmentItems'],
+                $args['shipmentComment'],
+                $args['commentNotificationEnabled'],
+                $args['shipmentNotificationEnabled']
+            )
         );
 
         $converter = new RequestDataConverter(new Json(), $requestDataFactory);

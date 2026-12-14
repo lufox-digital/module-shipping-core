@@ -133,9 +133,7 @@ class Label extends ReturnAction implements HttpPostActionInterface
         } elseif ($response instanceof ShipmentErrorResponseInterface) {
             // unrecoverable error, log message
             $errors = $response->getErrors();
-            $errorMessages = array_map(function ($error) {
-                return (string) $error;
-            }, $errors);
+            $errorMessages = array_map(fn($error) => (string) $error, $errors);
             $this->logger->error(implode('; ', $errorMessages));
 
             // add generic message to UI

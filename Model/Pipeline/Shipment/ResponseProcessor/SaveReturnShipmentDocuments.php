@@ -118,17 +118,15 @@ class SaveReturnShipmentDocuments implements ShipmentResponseProcessorInterface
                         TrackInterface::TITLE => $this->config->getTitle($carrierCode),
                         TrackInterface::TRACK_NUMBER => $trackingNumber,
                         TrackInterface::DOCUMENTS => array_map(
-                            function (ReturnShipmentDocumentInterface $labelResponseDocument) {
-                                return $this->documentFactory->create(
-                                    [
-                                        'data' => [
-                                            DocumentInterface::TITLE => $labelResponseDocument->getTitle(),
-                                            DocumentInterface::LABEL_DATA => base64_decode($labelResponseDocument->getLabelData()),
-                                            DocumentInterface::MEDIA_TYPE => $labelResponseDocument->getMimeType(),
-                                        ]
+                            fn(ReturnShipmentDocumentInterface $labelResponseDocument) => $this->documentFactory->create(
+                                [
+                                    'data' => [
+                                        DocumentInterface::TITLE => $labelResponseDocument->getTitle(),
+                                        DocumentInterface::LABEL_DATA => base64_decode($labelResponseDocument->getLabelData()),
+                                        DocumentInterface::MEDIA_TYPE => $labelResponseDocument->getMimeType(),
                                     ]
-                                );
-                            },
+                                ]
+                            ),
                             $trackDocuments
                         ),
                     ]

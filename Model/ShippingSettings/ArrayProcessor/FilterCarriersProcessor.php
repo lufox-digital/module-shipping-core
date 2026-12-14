@@ -36,9 +36,7 @@ class FilterCarriersProcessor implements ShippingSettingsProcessorInterface
 
         $shippingSettings['carriers'] = array_filter(
             $shippingSettings['carriers'],
-            static function (array $carrierSettings) use ($carrierCode) {
-                return $carrierSettings['code'] === $carrierCode;
-            }
+            static fn(array $carrierSettings) => $carrierSettings['code'] === $carrierCode
         );
 
         return $shippingSettings;

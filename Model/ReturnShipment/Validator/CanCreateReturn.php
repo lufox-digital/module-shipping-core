@@ -39,17 +39,13 @@ class CanCreateReturn
         $hasShipments = ($order->getShipmentsCollection()->getSize() > 0);
         $carrierCodes = $carrierCode ? [$carrierCode] : $this->returnShipmentConfiguration->getCarrierCodes();
         $carrierConfigs = array_map(
-            function (string $carrierCode) {
-                return $this->returnShipmentConfiguration->getCarrierConfiguration($carrierCode);
-            },
+            $this->returnShipmentConfiguration->getCarrierConfiguration(...),
             $carrierCodes
         );
 
         $carrierConfigs = array_filter(
             $carrierConfigs,
-            static function (ReturnShipmentConfigurationInterface $carrierConfig) use ($order) {
-                return $carrierConfig->canProcessOrder($order);
-            }
+            static fn(ReturnShipmentConfigurationInterface $carrierConfig) => $carrierConfig->canProcessOrder($order)
         );
 
         return $hasShipments && !empty($carrierConfigs);

@@ -69,9 +69,7 @@ class ReturnShipmentConfiguration
     public function getCarrierCodes(): array
     {
         $carrierCodes = array_map(
-            static function (ReturnShipmentConfigurationInterface $configuration) {
-                return $configuration->getCarrierCode();
-            },
+            static fn(ReturnShipmentConfigurationInterface $configuration) => $configuration->getCarrierCode(),
             $this->configurations
         );
 

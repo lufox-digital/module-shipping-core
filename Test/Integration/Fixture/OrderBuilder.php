@@ -63,9 +63,7 @@ class OrderBuilder
 
     public static function anOrder(?ObjectManagerInterface $objectManager = null): OrderBuilder
     {
-        if ($objectManager === null) {
-            $objectManager = Bootstrap::getObjectManager();
-        }
+        $objectManager ??= Bootstrap::getObjectManager();
 
         return new self(
             TddWizard::anOrder(),

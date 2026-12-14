@@ -72,9 +72,7 @@ class PdfCombinator implements PdfCombinatorInterface
     #[\Override]
     public function combineB64PdfPages(array $pdfContent): string
     {
-        $pdfContent = array_map(function ($b64Data) {
-            return base64_decode($b64Data);
-        }, $pdfContent);
+        $pdfContent = array_map(base64_decode(...), $pdfContent);
 
         return $this->combinePdfPages($pdfContent);
     }

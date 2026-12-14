@@ -68,9 +68,7 @@ class AddRecipientStreetToAddress
         }
 
         $extensionAttributes = $orderAddress->getExtensionAttributes();
-        if ($extensionAttributes === null) {
-            $extensionAttributes = $this->orderAddressExtensionFactory->create();
-        }
+        $extensionAttributes ??= $this->orderAddressExtensionFactory->create();
 
         try {
             $recipientStreet = $this->recipientStreetRepository->get((int) $orderAddress->getEntityId());

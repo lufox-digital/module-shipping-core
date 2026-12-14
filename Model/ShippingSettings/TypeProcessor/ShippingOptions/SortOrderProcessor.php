@@ -36,16 +36,12 @@ class SortOrderProcessor implements ShippingOptionsProcessorInterface
         string $postalCode,
         ?ShipmentInterface $shipment = null
     ): array {
-        uasort($shippingOptions, static function (ShippingOptionInterface $a, ShippingOptionInterface $b) {
-            return $a->getSortOrder() - $b->getSortOrder();
-        });
+        uasort($shippingOptions, static fn(ShippingOptionInterface $a, ShippingOptionInterface $b) => $a->getSortOrder() - $b->getSortOrder());
 
         foreach ($shippingOptions as $option) {
             $inputs = $option->getInputs();
 
-            uasort($inputs, static function (InputInterface $a, InputInterface $b) {
-                return $a->getSortOrder() - $b->getSortOrder();
-            });
+            uasort($inputs, static fn(InputInterface $a, InputInterface $b) => $a->getSortOrder() - $b->getSortOrder());
 
             $option->setInputs($inputs);
         }

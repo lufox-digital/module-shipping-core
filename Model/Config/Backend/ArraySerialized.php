@@ -111,9 +111,7 @@ class ArraySerialized extends Value implements ProcessorInterface
             // remove row with empty values
             $value = array_filter(
                 $value,
-                static function (array $row) {
-                    return $row === array_filter($row);
-                }
+                static fn(array $row) => $row === array_filter($row)
             );
 
             $value = $this->serializer->serialize($value);

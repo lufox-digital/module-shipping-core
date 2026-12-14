@@ -170,7 +170,7 @@ class BulkShipmentManagement
 
         if (!empty($carrierResults)) {
             // convert results per carrier to flat response
-            $carrierResults = array_reduce($carrierResults, 'array_merge', []);
+            $carrierResults = array_reduce($carrierResults, array_merge(...), []);
         }
 
         // notify receivers after tracking details were persisted
@@ -218,7 +218,7 @@ class BulkShipmentManagement
 
         if (!empty($carrierResults)) {
             // convert results per carrier to flat response
-            $carrierResults = array_reduce($carrierResults, 'array_merge', []);
+            $carrierResults = array_reduce($carrierResults, array_merge(...), []);
         }
 
         return $carrierResults;

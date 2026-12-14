@@ -33,9 +33,7 @@ class PreProcessorTest extends TestCase
             ->getMock();
         $this->mockCompatibilityFactory
             ->method('create')
-            ->willReturnCallback(static function () {
-                return new Compatibility();
-            });
+            ->willReturnCallback(static fn() => new Compatibility());
     }
 
     public function testProcess()
@@ -138,7 +136,7 @@ class PreProcessorTest extends TestCase
 
         $result = $subject->process($carrier, 0, 'DE', '04222');
 
-        list($firstResultRule, $secondResultRule) = array_values($result->getCompatibilityData());
+        [$firstResultRule, $secondResultRule] = array_values($result->getCompatibilityData());
 
         self::assertCount(
             2,

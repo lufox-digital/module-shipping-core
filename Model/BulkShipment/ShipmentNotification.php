@@ -50,9 +50,7 @@ class ShipmentNotification
             $shipment = $response->getSalesShipment();
             $storeId = $shipment->getStoreId();
 
-            if (!isset($isNotificationEnabled[$storeId])) {
-                $isNotificationEnabled[$storeId] = $this->config->isNotificationEnabled($storeId);
-            }
+            $isNotificationEnabled[$storeId] ??= $this->config->isNotificationEnabled($storeId);
 
             if ($isNotificationEnabled[$storeId]) {
                 $this->notifier->notify($shipment->getOrder(), $shipment);

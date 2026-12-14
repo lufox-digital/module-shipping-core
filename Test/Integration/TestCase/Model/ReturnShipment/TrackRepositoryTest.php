@@ -51,7 +51,7 @@ class TrackRepositoryTest extends TestCase
             $argv = $_SERVER['argv'] ?? [];
             if (in_array('--verbose', $argv, true)) {
                 $message = sprintf("Error during rollback: %s%s", $exception->getMessage(), PHP_EOL);
-                register_shutdown_function('fwrite', STDERR, $message);
+                register_shutdown_function(fwrite(...), STDERR, $message);
             }
         }
     }
@@ -111,9 +111,7 @@ class TrackRepositoryTest extends TestCase
         foreach ($tracksData as $trackData) {
             $documentsData = $trackData[TrackInterface::DOCUMENTS];
             $trackData[TrackInterface::DOCUMENTS] = array_map(
-                function (array $documentData) use ($documentFactory) {
-                    return $documentFactory->create(['data' => $documentData]);
-                },
+                fn(array $documentData) => $documentFactory->create(['data' => $documentData]),
                 $documentsData
             );
 

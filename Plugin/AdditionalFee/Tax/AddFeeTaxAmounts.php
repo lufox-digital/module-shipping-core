@@ -60,9 +60,7 @@ class AddFeeTaxAmounts
         $items = $orderTaxDetails->getItems() ?? [];
         $feeTax = array_filter(
             $items,
-            static function (OrderTaxDetailsItemInterface $item) {
-                return $item->getType() === Total::NRSHIPPING_FEE_TAX_TYPE;
-            }
+            static fn(OrderTaxDetailsItemInterface $item) => $item->getType() === Total::NRSHIPPING_FEE_TAX_TYPE
         );
         $feeTax = array_shift($feeTax);
         if (!$feeTax) {

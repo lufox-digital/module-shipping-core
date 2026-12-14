@@ -59,10 +59,8 @@ class AddTotalSegmentExtensionAttributes
 
         $feeSegment = $result->getTotalSegments()[Total::SERVICE_CHARGE_TOTAL_CODE];
         $extensionAttributes = $feeSegment->getExtensionAttributes();
-        if ($extensionAttributes === null) {
-            /** @var TotalSegmentExtensionInterface $extensionAttributes */
-            $extensionAttributes = $this->extensionAttributeFactory->create();
-        }
+        /** @var TotalSegmentExtensionInterface $extensionAttributes */
+        $extensionAttributes ??= $this->extensionAttributeFactory->create();
         /** @var Quote $quote */
         $quote = $this->quoteRepository->get($cartId);
         $extensionAttributes->setNrshippingFee(

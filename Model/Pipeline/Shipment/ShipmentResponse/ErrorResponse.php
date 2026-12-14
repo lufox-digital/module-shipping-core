@@ -51,8 +51,6 @@ class ErrorResponse extends DataObject implements ShipmentErrorResponseInterface
     public function getErrors(): array
     {
         $errors = $this->getData(self::ERRORS);
-        return array_map(function ($error) {
-            return $error instanceof Phrase ? $error->render() : $error;
-        }, $errors);
+        return array_map(fn($error) => $error instanceof Phrase ? $error->render() : $error, $errors);
     }
 }

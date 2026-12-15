@@ -16,6 +16,7 @@ use Magento\Framework\Config\Reader\Filesystem;
 use Magento\Framework\Config\SchemaLocatorInterface;
 use Magento\Framework\Config\ValidationStateInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Locale\ResolverInterface;
 use Magento\Framework\Serialize\SerializerInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes;
@@ -45,6 +46,11 @@ class Reader extends Filesystem
      */
     private $logger;
 
+    /**
+     * @var ResolverInterface
+     */
+    private $localeResolver;
+
     public function __construct(
         FileResolverInterface $fileResolver,
         ConverterInterface $converter,
@@ -54,6 +60,7 @@ class Reader extends Filesystem
         CacheInterface $cache,
         SerializerInterface $serializer,
         LoggerInterface $logger,
+        ResolverInterface $localeResolver,
         string $fileName,
         array $idAttributes = [],
         string $domDocumentClass = Dom::class,
@@ -63,6 +70,7 @@ class Reader extends Filesystem
         $this->cache = $cache;
         $this->serializer = $serializer;
         $this->logger = $logger;
+        $this->localeResolver = $localeResolver;
 
         parent::__construct(
             $fileResolver,
@@ -84,7 +92,14 @@ class Reader extends Filesystem
             $storeId = 0;
         }
 
-        return sprintf('%s_%s_%s', self::CACHE_KEY_SHIPPING_OPTIONS_CONFIG, $scope, $storeId);
+        // labels are cached translated, one entry per locale
+        return sprintf(
+            '%s_%s_%s_%s',
+            self::CACHE_KEY_SHIPPING_OPTIONS_CONFIG,
+            $scope,
+            $storeId,
+            $this->localeResolver->getLocale()
+        );
     }
 
     /**

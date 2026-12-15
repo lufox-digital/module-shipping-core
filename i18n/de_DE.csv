@@ -55,7 +55,7 @@ Length,Länge
 "No orders found (automatic label retrieval is not enabled).","Keine Bestellungen gefunden (automatische Sendungserstellung ist nicht aktiviert)."
 "No orders found for automatic label retrieval with status %1 in stores %2 for carriers %3.","Keine Bestellungen für die automatische Sendungserstellung mit Status %1 in den Stores %2 für die Carrier %3 gefunden."
 "Order # %1","Bestellung # %1"
-"Order %1: %2","Bestellung %1: %2"""
+"Order %1: %2","Bestellung %1: %2"
 "Order Status",Bestell-Status
 "Order Time",Bestellzeit
 Other,Sonstiges

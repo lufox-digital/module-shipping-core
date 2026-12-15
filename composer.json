@@ -1,6 +1,6 @@
 {
     "name": "netresearch/module-shipping-core",
-    "version": "5.0.1",
+    "version": "5.1.0",
     "type": "magento2-module",
     "description": "Lufox component providing utilities and frameworks for advanced shipping features",
     "license": "OSL-3.0",
@@ -44,11 +44,6 @@
         "magento/module-ui": "^101.2.8",
         "magento/module-webapi": "^100.4.7",
         "netresearch/config-fields-m2": "^1.3.0"
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-DHLGW-1470": "4.0.x-dev"
-        }
     },
     "require-dev": {
         "phpunit/phpunit": "^10.5.0 || ^12.0",

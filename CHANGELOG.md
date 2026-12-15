@@ -5,17 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## 5.1.0
+
+### Changed
+
+- `OrderDataProviderInterface` builds the packaging data from the order's items still to ship. Consumers such as the REST order export now also receive the package weight, customs value and electronic export notification.
 
 ### Fixed
 
 - Bulk shipment creation aborted the whole batch with HTTP 500 when creating one order's shipment threw a PHP `Error` such as a `TypeError`. The error is now logged, the order is reported as failed and the remaining orders are processed; a database save the error interrupted is rolled back first. Reported via [#17](https://github.com/lufox-digital/module-shipping-core/issues/17), fix contributed by [@nige-one](https://github.com/nige-one) in [#18](https://github.com/lufox-digital/module-shipping-core/pull/18).
 - Interactive bulk shipping evaluated orders without their items, so value-dependent shipping rules saw an order value of 0. The temporary shipment now holds the order's items still to ship; partially shipped orders count only their remaining quantities.
-
-### Changed
-
-- `OrderDataProviderInterface` builds the packaging data from the order's items still to ship. Consumers such as the REST order export now also receive the package weight, customs value and electronic export notification.
-- Lufox Digital GmbH is named as author and support contact.
 
 ## 5.0.1
 

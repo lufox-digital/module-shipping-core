@@ -11,6 +11,7 @@ namespace Netresearch\ShippingCore\Controller\Rma\View;
 use Magento\Framework\App\Action\Context;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\App\ResponseInterface;
+use Magento\Framework\Controller\ResultInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NotFoundException;
 use Magento\Sales\Api\OrderRepositoryInterface;
@@ -59,16 +60,21 @@ class Guest extends View
      * Dispatch request. If loading the order fails, do not dispatch.
      *
      * @param RequestInterface $request
-     * @return ResponseInterface
+     * @return ResponseInterface|ResultInterface
      * @throws NotFoundException
      */
     #[\Override]
     public function dispatch(RequestInterface $request)
     {
         try {
-            $this->guestHelper->loadValidOrder($request);
+            $result = $this->guestHelper->loadValidOrder($request);
         } catch (LocalizedException) {
             return $this->_redirect('sales/order/history');
+        }
+
+        if ($result instanceof ResultInterface) {
+            // no guest order loaded: customer is logged in or the guest cookie is missing
+            return $result;
         }
 
         return parent::dispatch($request);

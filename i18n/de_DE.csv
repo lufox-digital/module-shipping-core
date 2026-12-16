@@ -1,3 +1,5 @@
+"""%1"" is not a number of at least 0 with at most %2 decimals.","„%1“ ist keine Zahl ab 0 mit höchstens %2 Nachkommastellen."
+"%1: %2","%1: %2"
 "6 digits for shipments without export declaration, 8 digits with export declaration","6 Stellen für Sendungen ohne Ausfuhranmeldung, 8 Stellen mit Ausfuhranmeldung"
 "%name,","%name,"
 "A confirmation email will be sent to the customer when the shipment was successfully created.","Nach erfolgreicher Erstellung des Lieferscheins wird dem Kunden eine Versandbestätigung per E-Mail zugesandt."

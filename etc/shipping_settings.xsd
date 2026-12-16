@@ -189,6 +189,7 @@
                                                     <xs:complexType>
                                                         <xs:all>
                                                             <xs:element name="sourceItemInputCode" type="codestring"/>
+                                                            <xs:element name="precision" type="xs:nonNegativeInteger" minOccurs="0"/>
                                                             <xs:element name="action">
                                                                 <xs:simpleType>
                                                                     <xs:restriction base="xs:string">

@@ -47,6 +47,8 @@
     <preference for="Netresearch\ShippingCore\Api\Util\CountryCodeInterface" type="Netresearch\ShippingCore\Model\Util\CountryCode"/>
     <preference for="Netresearch\ShippingCore\Api\Util\CountryCodeConverterInterface" type="Netresearch\ShippingCore\Model\Util\Alpha2Converter"/>
     <preference for="Netresearch\ShippingCore\Api\Util\DeliveryAreaInterface" type="Netresearch\ShippingCore\Model\Util\DeliveryArea"/>
+    <preference for="Netresearch\ShippingCore\Api\PackagingPopup\PackagePreviewInterface" type="Netresearch\ShippingCore\Model\PackagingPopup\PackagePreview"/>
+    <preference for="Netresearch\ShippingCore\Api\Util\NumberInputParserInterface" type="Netresearch\ShippingCore\Model\Util\NumberInputParser"/>
     <preference for="Netresearch\ShippingCore\Api\Util\ItemAttributeReaderInterface" type="Netresearch\ShippingCore\Model\ItemAttribute\ItemAttributeReader"/>
     <preference for="Netresearch\ShippingCore\Api\Util\OrderProviderInterface" type="Netresearch\ShippingCore\Model\Util\OrderProvider"/>
     <preference for="Netresearch\ShippingCore\Api\Util\PdfCombinatorInterface" type="Netresearch\ShippingCore\Model\Util\PdfCombinator"/>

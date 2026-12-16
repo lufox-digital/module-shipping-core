@@ -18,7 +18,9 @@
                                 <label translate="true">Quantity</label>
                                 <inputType>text</inputType>
                                 <validationRules>
-                                    <rule name="validate-number"/>
+                                    <rule name="nrshipping-validate-decimal">
+                                        <param>4</param>
+                                    </rule>
                                 </validationRules>
                             </input>
                             <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::ITEM_INPUT_WEIGHT">
@@ -26,7 +28,9 @@
                                 <label translate="true">Weight</label>
                                 <inputType>prefixed</inputType>
                                 <validationRules>
-                                    <rule name="validate-number"/>
+                                    <rule name="nrshipping-validate-decimal">
+                                        <param>4</param>
+                                    </rule>
                                 </validationRules>
                             </input>
                             <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::ITEM_INPUT_PRODUCT_ID">
@@ -68,7 +72,9 @@
                                 <label translate="true">Customs Value</label>
                                 <inputType>prefixed</inputType>
                                 <validationRules>
-                                    <rule name="validate-number"/>
+                                    <rule name="nrshipping-validate-decimal">
+                                        <param>2</param>
+                                    </rule>
                                 </validationRules>
                             </input>
                             <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::ITEM_INPUT_HS_CODE">
@@ -118,6 +124,11 @@
                         <label translate="true">Tare Weight</label>
                         <inputType>prefixed</inputType>
                         <sortOrder>40</sortOrder>
+                        <validationRules>
+                            <rule name="nrshipping-validate-decimal">
+                                <param>4</param>
+                            </rule>
+                        </validationRules>
                     </input>
                     <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::PACKAGE_INPUT_SIZE_UNIT">
                         <inputType>hidden</inputType>
@@ -128,8 +139,10 @@
                         <inputType>prefixed</inputType>
                         <sortOrder>60</sortOrder>
                         <validationRules>
-                            <rule name="validate-number"/>
-                            <rule name="validate-greater-than-zero"/>
+                            <rule name="nrshipping-validate-decimal">
+                                <param>2</param>
+                            </rule>
+                            <rule name="nrshipping-validate-greater-than-zero"/>
                         </validationRules>
                     </input>
                     <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::PACKAGE_INPUT_WIDTH">
@@ -137,8 +150,10 @@
                         <inputType>prefixed</inputType>
                         <sortOrder>70</sortOrder>
                         <validationRules>
-                            <rule name="validate-number"/>
-                            <rule name="validate-greater-than-zero"/>
+                            <rule name="nrshipping-validate-decimal">
+                                <param>2</param>
+                            </rule>
+                            <rule name="nrshipping-validate-greater-than-zero"/>
                         </validationRules>
                     </input>
                     <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::PACKAGE_INPUT_HEIGHT">
@@ -146,8 +161,10 @@
                         <inputType>prefixed</inputType>
                         <sortOrder>80</sortOrder>
                         <validationRules>
-                            <rule name="validate-number"/>
-                            <rule name="validate-greater-than-zero"/>
+                            <rule name="nrshipping-validate-decimal">
+                                <param>2</param>
+                            </rule>
+                            <rule name="nrshipping-validate-greater-than-zero"/>
                         </validationRules>
                     </input>
                     <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::PACKAGE_INPUT_WEIGHT">
@@ -155,8 +172,10 @@
                         <inputType>prefixed</inputType>
                         <sortOrder>90</sortOrder>
                         <validationRules>
-                            <rule name="validate-number"/>
-                            <rule name="validate-greater-than-zero"/>
+                            <rule name="nrshipping-validate-decimal">
+                                <param>4</param>
+                            </rule>
+                            <rule name="nrshipping-validate-greater-than-zero"/>
                         </validationRules>
                         <itemCombinationRule>
                             <sourceItemInputCode>Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::ITEM_OPTION_DETAILS.weight</sourceItemInputCode>
@@ -189,11 +208,14 @@
                         <inputType>prefixed</inputType>
                         <sortOrder>10</sortOrder>
                         <validationRules>
-                            <rule name="validate-number"/>
+                            <rule name="nrshipping-validate-decimal">
+                                <param>2</param>
+                            </rule>
                         </validationRules>
                         <itemCombinationRule>
                             <sourceItemInputCode>Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::ITEM_OPTION_CUSTOMS.customsValue</sourceItemInputCode>
                             <action>add</action>
+                            <precision>2</precision>
                         </itemCombinationRule>
                     </input>
                     <input code="Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes::PACKAGE_INPUT_CONTENT_TYPE" defaultConfigValue="Netresearch\ShippingCore\Model\Config\ParcelProcessingConfig::CONFIG_PATH_CONTENT_TYPE">

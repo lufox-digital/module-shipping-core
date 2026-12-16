@@ -8,8 +8,11 @@ declare(strict_types=1);
 
 namespace Netresearch\ShippingCore\Model\PackagingPopup;
 
+use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Phrase;
 use Magento\Framework\Serialize\Serializer\Json;
 use Netresearch\ShippingCore\Api\PackagingPopup\RequestDataConverterInterface;
+use Netresearch\ShippingCore\Api\Util\NumberInputParserInterface;
 use Netresearch\ShippingCore\Model\ShippingSettings\ShippingOption\Codes;
 
 class RequestDataConverter implements RequestDataConverterInterface
@@ -24,8 +27,11 @@ class RequestDataConverter implements RequestDataConverterInterface
      */
     private $factory;
 
-    public function __construct(Json $jsonSerializer, RequestDataFactory $factory)
-    {
+    public function __construct(
+        Json $jsonSerializer,
+        RequestDataFactory $factory,
+        private readonly NumberInputParserInterface $numberParser
+    ) {
         $this->jsonSerializer = $jsonSerializer;
         $this->factory = $factory;
     }
@@ -61,6 +67,31 @@ class RequestDataConverter implements RequestDataConverterInterface
         return !empty($shipmentData['sendEmail']) ? $shipmentData['sendEmail'] : null;
     }
 
+    /**
+     * Read a typed number with dot as decimal separator, so that later (float) casts read the typed value.
+     *
+     * @param mixed $value
+     * @param int $maxDecimals
+     * @param Phrase $label
+     * @return mixed The value, normalized if it is not empty.
+     * @throws LocalizedException
+     */
+    private function number(mixed $value, int $maxDecimals, Phrase $label): mixed
+    {
+        if ($value === null || $value === '') {
+            return $value;
+        }
+
+        try {
+            return $this->numberParser->normalize((string) $value, $maxDecimals);
+        } catch (LocalizedException $exception) {
+            throw new LocalizedException(__('%1: %2', $label, $exception->getMessage()), $exception);
+        }
+    }
+
+    /**
+     * @throws LocalizedException
+     */
     private function getPackages(array $packagesData): array
     {
         $packages = [];
@@ -79,11 +110,11 @@ class RequestDataConverter implements RequestDataConverterInterface
 
                 $detailsKey = Codes::ITEM_OPTION_DETAILS;
                 $packageItem = [
-                    'qty' => $itemDetails[$detailsKey][Codes::ITEM_INPUT_QTY] ?? '1',
-                    'customs_value' => $itemCustomsValue,
+                    'qty' => $this->number($itemDetails[$detailsKey][Codes::ITEM_INPUT_QTY] ?? '1', 4, __('Quantity')),
+                    'customs_value' => $this->number($itemCustomsValue, 2, __('Customs Value')),
                     'price' => $itemDetails[$detailsKey][Codes::ITEM_INPUT_PRICE] ?? '',
                     'name' => $itemDetails[$detailsKey][Codes::ITEM_INPUT_PRODUCT_NAME] ?? '',
-                    'weight' => $itemDetails[$detailsKey][Codes::ITEM_INPUT_WEIGHT] ?? '',
+                    'weight' => $this->number($itemDetails[$detailsKey][Codes::ITEM_INPUT_WEIGHT] ?? '', 4, __('Weight')),
                     'product_id' => $itemDetails[$detailsKey][Codes::ITEM_INPUT_PRODUCT_ID] ?? '',
                     'order_item_id' => $itemId,
                     'sku' => $itemDetails[$detailsKey][Codes::ITEM_INPUT_SKU] ?? '',
@@ -96,7 +127,11 @@ class RequestDataConverter implements RequestDataConverterInterface
             $packageParams = $data['package'];
 
             $customsKey = Codes::PACKAGE_OPTION_CUSTOMS;
-            $customsValue = $packageParams[$customsKey][Codes::PACKAGE_INPUT_CUSTOMS_VALUE] ?? null;
+            $customsValue = $this->number(
+                $packageParams[$customsKey][Codes::PACKAGE_INPUT_CUSTOMS_VALUE] ?? null,
+                2,
+                __('Customs Value')
+            );
             $contentType = $packageParams[$customsKey][Codes::PACKAGE_INPUT_CONTENT_TYPE] ?? '';
             $contentTypeOther = $packageParams[$customsKey][Codes::PACKAGE_INPUT_EXPLANATION] ?? '';
             unset(
@@ -110,11 +145,11 @@ class RequestDataConverter implements RequestDataConverterInterface
                 'params' => [
                     'shipping_product' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_PRODUCT_CODE] ?? '',
                     'container' => '',
-                    'weight' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_WEIGHT] ?? '',
+                    'weight' => $this->number($packageParams[$detailsKey][Codes::PACKAGE_INPUT_WEIGHT] ?? '', 4, __('Weight')),
                     'weight_units' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_WEIGHT_UNIT] ?? '',
-                    'length' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_LENGTH] ?? '',
-                    'width' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_WIDTH] ?? '',
-                    'height' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_HEIGHT] ?? '',
+                    'length' => $this->number($packageParams[$detailsKey][Codes::PACKAGE_INPUT_LENGTH] ?? '', 2, __('Length')),
+                    'width' => $this->number($packageParams[$detailsKey][Codes::PACKAGE_INPUT_WIDTH] ?? '', 2, __('Width')),
+                    'height' => $this->number($packageParams[$detailsKey][Codes::PACKAGE_INPUT_HEIGHT] ?? '', 2, __('Height')),
                     'dimension_units' => $packageParams[$detailsKey][Codes::PACKAGE_INPUT_SIZE_UNIT] ?? '',
                     'content_type' => $contentType,
                     'content_type_other' => $contentTypeOther,
@@ -154,16 +189,24 @@ class RequestDataConverter implements RequestDataConverterInterface
      * @param mixed[] $packagesData
      * @return int[]
      */
+    /**
+     * @throws LocalizedException
+     */
     private function getItemQuantities(array $packagesData): array
     {
         $quantities = [];
 
         foreach ($packagesData as $data) {
             foreach ($data['items'] as $itemId => $itemDetails) {
+                $qty = $this->number(
+                    $itemDetails[Codes::ITEM_OPTION_DETAILS][Codes::ITEM_INPUT_QTY] ?? '1',
+                    4,
+                    __('Quantity')
+                );
                 if (isset($quantities[$itemId])) {
-                    $quantities[$itemId] += $itemDetails[Codes::ITEM_OPTION_DETAILS][Codes::ITEM_INPUT_QTY] ?? '1';
+                    $quantities[$itemId] += $qty;
                 } else {
-                    $quantities[$itemId] = $itemDetails[Codes::ITEM_OPTION_DETAILS][Codes::ITEM_INPUT_QTY] ?? '1';
+                    $quantities[$itemId] = $qty;
                 }
             }
         }

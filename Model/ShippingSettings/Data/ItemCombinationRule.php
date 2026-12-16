@@ -28,6 +28,11 @@ class ItemCombinationRule implements ItemCombinationRuleInterface
     private $action;
 
     /**
+     * @var int|null
+     */
+    private $precision;
+
+    /**
      * @return string
      */
     #[\Override]
@@ -79,5 +84,17 @@ class ItemCombinationRule implements ItemCombinationRuleInterface
     public function setAction(string $action): void
     {
         $this->action = $action;
+    }
+
+    #[\Override]
+    public function getPrecision(): ?int
+    {
+        return $this->precision;
+    }
+
+    #[\Override]
+    public function setPrecision(?int $precision): void
+    {
+        $this->precision = $precision;
     }
 }

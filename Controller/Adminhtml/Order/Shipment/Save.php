@@ -13,6 +13,7 @@ use Magento\Backend\App\Action\Context;
 use Magento\Backend\Model\View\Result\Forward;
 use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\Controller\ResultInterface;
+use Magento\Framework\Exception\LocalizedException;
 use Netresearch\ShippingCore\Api\PackagingPopup\RequestDataConverterInterface;
 
 class Save extends Action
@@ -47,7 +48,14 @@ class Save extends Action
     public function execute(): ResultInterface
     {
         $json = $this->getRequest()->getParam('data');
-        $requestParams = $this->dataConverter->getParams($json);
+        try {
+            $requestParams = $this->dataConverter->getParams($json);
+        } catch (LocalizedException $exception) {
+            // the popup shows the message, e.g. for a number it cannot read
+            return $this->resultFactory->create(ResultFactory::TYPE_JSON)->setData(
+                ['error' => true, 'message' => $exception->getMessage()]
+            );
+        }
 
         /** @var Forward $resultForward */
         $resultForward = $this->resultFactory->create(ResultFactory::TYPE_FORWARD);

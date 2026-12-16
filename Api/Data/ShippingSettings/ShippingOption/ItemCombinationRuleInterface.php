@@ -45,6 +45,15 @@ interface ItemCombinationRuleInterface
     public function getAction(): string;
 
     /**
+     * Number of decimals of an "add" result, e.g. 2 for amounts.
+     *
+     * Without precision, the sum is rounded to four decimals and trailing zeros are dropped.
+     *
+     * @return int|null
+     */
+    public function getPrecision(): ?int;
+
+    /**
      * @param string $sourceItemInputCode
      * @return void
      */
@@ -61,4 +70,10 @@ interface ItemCombinationRuleInterface
      * @return void
      */
     public function setAction(string $action): void;
+
+    /**
+     * @param int|null $precision
+     * @return void
+     */
+    public function setPrecision(?int $precision): void;
 }

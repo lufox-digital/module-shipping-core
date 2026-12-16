@@ -156,7 +156,7 @@ class InputDataProcessor implements ItemShippingOptionsProcessorInterface
                         + $shipmentItem->getOrderItem()->getBaseTaxAmount()
                         + $shipmentItem->getOrderItem()->getBaseDiscountTaxCompensationAmount();
                     $itemPrice = $totalAmount / $shipmentItem->getOrderItem()->getQtyOrdered();
-                    $input->setDefaultValue((string) $itemPrice);
+                    $input->setDefaultValue(number_format($itemPrice, 2, '.', ''));
 
                     $currency = $shipmentItem->getOrderItem()->getStore()->getBaseCurrency();
                     $currencySymbol = $currency->getCurrencySymbol() ?: $currency->getCode();

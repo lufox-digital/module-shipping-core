@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 5.2.0
+
+### Added
+
+- Item combination rules accept a precision for summed values, e.g. two decimals for amounts.
+- Carriers can compute package values for the packaging popup on the server (`PackagePreviewProcessorInterface`), with the same code that builds the label request.
+
+### Changed
+
+- Numbers entered in the packaging popup are read with dot or comma as decimal separator. Values that cannot be read are rejected with a message instead of being read as a different number.
+
+### Fixed
+
+- The customs value per item in the packaging popup is preset in cents.
+- The guest return pages answered with HTTP 500 without guest cookie or for a logged-in customer. They now redirect to the guest form or the order history.
+- The packaging popup and the batch processing form showed labels in the language of the admin user who opened them first after a cache flush.
+- German batch processing error messages ended with a stray quotation mark.
+- The tare weight in the packaging popup was not validated.
+
 ## 5.1.0
 
 ### Changed
